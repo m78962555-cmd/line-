@@ -47,6 +47,11 @@ class OrderCore:
                         text=to_traditional(event.text) if event.text is not None else None)
         if event.type == "sticker":
             return state, []
+                # 「/開團」：清掉上一團，重新收單（結單之後也能用）
+        if event.type == "text" and (event.text or "").strip() == "/開團":
+            fresh = self.new_state()
+            fresh.seen = state.seen          # 保留看過的訊息編號，LINE 重送才不會重複算
+            return fresh, [self._reply(event, "新的一團開始了，可以點單囉！", "other")]
         if state.closed:
             return state, [self._reply(event, "已結單，這則訊息不會更動訂單。", "other")]
         if event.type == "text" and isinstance(event.text, str):
