@@ -33,6 +33,29 @@ flowchart LR
 
 <!-- 每個 port：函式簽名、輸入一個例子、輸出一個例子。和 ports.py 的 docstring 一致。 -->
 
+### 文字理解
+
+用 `adapters.nlu_backends.nlu_from_env(menu)` 建立文字解析器，呼叫
+`parse(text, speaker=None, orders=(), candidates=()) -> NLUResult`。文字可來自 LINE 或語音轉錄。
+`speaker` 是發話者顯示名稱，供解析「我的」等指代。
+`OrderContext` 由核心提供，包含短訂單參照 `ref`、顯示名稱、飲料與狀態，供模型解析跟單、改單與補答。
+`Candidate` 由菜單比對提供，每筆有品項 ID 與名稱。
+
+例如輸入「珍奶」、候選 `Candidate("CH02", "珍珠奶茶")`，可回傳
+`Operation(action="add", item_text="珍奶", item_id="CH02")`。核心用訊息發送者作為預設點餐人，
+對缺少的大小、甜度、冰塊發出追問。模型未選到候選時保留 `item_text`，交由菜單模組比對或回報缺品。
+改單與補答僅套用有值的欄位。未指名的跟單由核心選擇最近一杯。
+
+核心套用操作前仍需驗證發送者權限、菜單、結單狀態與事件去重，並自行計價。
+遇到 `NLUError` 可由核心回請使用者重述，保留原訂單。重播快取缺記錄時，
+讓 `CacheMiss` 傳給評分器。`NLUResult.usage` 保留服務提供的 token 用量，
+L5 實測以快取關閉模式執行。
+
+雲端文字模型設定為 `gemini-3.5-flash-lite`，讀取 `GEMINI_API_KEY`。
+自架比較以 `NLU_BACKEND=local` 接相容的 Chat Completions 服務，設定
+`NLU_LOCAL_URL` 與 `NLU_LOCAL_MODEL`。傳給雲端的訊息與訂單摘要可能含姓名，
+核心串接時需決定遮罩方式。快取使用開發集等可分享資料錄製。
+
 ## 5. 設定和金鑰
 
 <!-- 哪些值從 .env 讀；.env.example 在哪；金鑰放 Colab Secrets／GitHub Secrets 的哪個名字。 -->
