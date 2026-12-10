@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "backend": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "files": 5,
+  "mean_cer": 0.0,
+  "items_ok": 5,
+  "all_fields_ok": 5,
+  "mean_seconds": 1.65,
+  "max_seconds": 3.67,
+  "first_call_seconds": 3.67,
+  "gpu_peak_gb": null,
+  "machine": "Windows-11-10.0.22631-SP0",
+  "errors": 0
+ },
+ "rows": [
+  {
+   "chat": "chat01.jsonl",
+   "event": "e05",
+   "ref": "我要一杯大杯的黃金烏龍，半糖，少冰",
+   "hyp": "我要一杯大杯的黃金烏龍，半糖，少冰。",
+   "error": null,
+   "cer": 0.0,
+   "items_ok": true,
+   "size_ok": true,
+   "sugar_ok": true,
+   "ice_ok": true,
+   "seconds": 3.67
+  },
+  {
+   "chat": "chat02.jsonl",
+   "event": "e18",
+   "ref": "幫我再加一杯大杯的冬瓜檸檬",
+   "hyp": "幫我再加一杯大杯的冬瓜檸檬。",
+   "error": null,
+   "cer": 0.0,
+   "items_ok": true,
+   "size_ok": true,
+   "sugar_ok": true,
+   "ice_ok": true,
+   "seconds": 1.46
+  },
+  {
+   "chat": "chat03.jsonl",
+   "event": "e03",
+   "ref": "我要兩杯珍珠奶茶，中杯，無糖，去冰",
+   "hyp": "我要兩杯珍珠奶茶中杯無糖去冰",
+   "error": null,
+   "cer": 0.0,
+   "items_ok": true,
+   "size_ok": true,
+   "sugar_ok": true,
+   "ice_ok": true,
+   "seconds": 1.33
+  },
+  {
+   "chat": "chat03.jsonl",
+   "event": "e09",
+   "ref": "幫我點一杯中杯的布丁紅，甜度正常，冰塊正常",
+   "hyp": "幫我點一杯中杯的布丁紅，甜度正常，冰塊正常。",
+   "error": null,
+   "cer": 0.0,
+   "items_ok": true,
+   "size_ok": true,
+   "sugar_ok": true,
+   "ice_ok": true,
+   "seconds": 0.86
+  },
+  {
+   "chat": "chat03.jsonl",
+   "event": "e20",
+   "ref": "我要一杯大杯的四季奶青，無糖，熱的",
+   "hyp": "我要一杯大杯的四季奶青，無糖，熱的。",
+   "error": null,
+   "cer": 0.0,
+   "items_ok": true,
+   "size_ok": true,
+   "sugar_ok": true,
+   "ice_ok": true,
+   "seconds": 0.95
+  }
+ ]
+}
