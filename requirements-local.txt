@@ -1,0 +1,7 @@
+# Optional Colab T4 / local model stack. Colab's preinstalled CUDA PyTorch is used.
+transformers==4.57.6
+bitsandbytes==0.50.2
+accelerate==1.16.0
+sentence-transformers==6.3.0
+faster-whisper==1.2.1
+opencc-python-reimplemented==0.1.7
