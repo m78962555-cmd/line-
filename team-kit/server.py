@@ -75,35 +75,90 @@ names = {}                      # userId → 顯示名稱（查過就記住）
 # ── LINE port：所有和 LINE 說話的地方都在這四個函式 ──────────────────────────
 def call_line(url, body=None, headers=None):
     h = {"Authorization": f"Bearer {TOKEN}", **(headers or {})}
-    data = None
+    data = None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
+    request = urllib.request.Request(url, data=data, headers=h,
+                                     method="GET" if body is None else "POST")
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            return response.read()
+    except Exception as exc:
+        raise RuntimeError("LINE API 呼叫失敗") from exc
 
 
 def line_reply(reply_token, replies):
     """把 bot 的 Reply 送回群組。一次最多 5 則；X-Order-Bot-Kind 告訴 score.py 每則是什麼。"""
+    replies = list(replies or [])[:5]
+    if not reply_token or not replies:
+        return
+    kinds = []
+    messages = []
+    for reply in replies:
+        text = str(get(reply, "text") or "")[:5000]
+        messages.append({"type": "text", "text": text})
+        kinds.append(str(get(reply, "kind") or "other"))
+    call_line(f"{API}/v2/bot/message/reply", {
+        "replyToken": reply_token, "messages": messages,
+    }, {"Content-Type": "application/json",
+            "X-Order-Bot-Kind": ",".join(kinds)})
 
 def line_name(source):
     """查這個人在群組裡的顯示名稱；查不到就用 userId。"""
+    user_id = source.get("userId")
+    if not user_id:
+        return "使用者"
+    if user_id in names:
+        return names[user_id]
+    group_id = source.get("groupId") or source.get("roomId")
+    if not group_id:
+        return user_id
+    kind = "group" if source.get("groupId") else "room"
+    try:
+        result = json.loads(call_line(
+            f"{API}/v2/bot/{kind}/{urllib.parse.quote(group_id, safe='')}/member/"
+            f"{urllib.parse.quote(user_id, safe='')}"))
+        names[user_id] = result.get("displayName") or user_id
+    except Exception:
+        names[user_id] = user_id
+    return names[user_id]
 
 
 def line_content(message_id, suffix):
     """下載語音或照片，回傳檔案路徑（Event.file）。"""
+    url = f"{DATA}/v2/bot/message/{urllib.parse.quote(message_id, safe='')}/content"
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}"})
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            content = response.read()
+    except Exception as exc:
+        raise RuntimeError("LINE 媒體下載失敗") from exc
+    suffix = suffix if suffix in (".m4a", ".jpg") else ".bin"
+    path = MEDIA / f"{hashlib.sha256(message_id.encode()).hexdigest()}{suffix}"
+    path.write_bytes(content)
+    return str(path)
 
 def to_row(x):
     """把 bot.export_table() 的一列轉成 dict，給 /table 回傳。"""
-    return {
-        "user": x.user,
-        "name": names.get(x.user, x.user),
-        "text": x.text,
-        "ts": x.ts.astimezone(TAIPEI).isoformat(),
-        "kind": x.kind,
-    }
+    return {field.name: get(x, field.name) for field in dataclasses.fields(x)} \
+        if dataclasses.is_dataclass(x) else dict(x)
 
 # ── 轉換：LINE 的格式 ⇄ 契約的格式 ─────────────────────────────────────────
 def get(obj, name):
     """Reply／OrderLine 可以是 dataclass，也可以是 dict。"""
+    return obj.get(name) if isinstance(obj, dict) else getattr(obj, name, None)
 
 def to_event(e):
     """把 LINE 的訊息事件轉成契約的 Event。"""
+    message = e["message"]
+    source = e.get("source", {})
+    timestamp = e.get("timestamp", 0)
+    ts = datetime.datetime.fromtimestamp(timestamp / 1000, tz=TAIPEI).strftime("%H:%M:%S")
+    event_id = e.get("webhookEventId") or message.get("id") or hashlib.sha256(
+        json.dumps(e, sort_keys=True).encode()).hexdigest()
+    kind = message["type"]
+    text = message.get("text") if kind == "text" else None
+    file = line_content(message["id"], ".m4a" if kind == "audio" else ".jpg") \
+        if kind in ("audio", "image") else None
+    return Event(id=event_id, ts=ts, user=line_name(source), type=kind, text=text, file=file)
 
 # ── HTTP 伺服器：三個網址（contract/webhook.md §2）──────────────────────────
 class Handler(http.server.BaseHTTPRequestHandler):

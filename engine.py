@@ -1,19 +1,33 @@
 """Coordinate parsed operations, event handling, and close-state transitions."""
 
 import re
+import logging
+from dataclasses import replace
 from pathlib import Path
 
-from contract import Event, Reply, OrderLine
-from adapters.nlu import NLUError, Operation, OrderContext
-from adapters.nlu_backends import nlu_from_env
+try:
+    from .contract import Event, Reply, OrderLine
+    from .adapters.nlu import NLUError, Operation, OrderContext
+    from .adapters.nlu_backends import nlu_from_env
+    from .adapters.media import media_to_text
+    from .adapters.chinese import to_traditional
+    from .order_book import OrderBook
+    from .pricing import MenuCatalog
+    from .state import OrderState
+    from .summary import render_summary
+except ImportError:
+    from contract import Event, Reply, OrderLine
+    from adapters.nlu import NLUError, Operation, OrderContext
+    from adapters.nlu_backends import nlu_from_env
+    from adapters.media import media_to_text
+    from adapters.chinese import to_traditional
+    from order_book import OrderBook
+    from pricing import MenuCatalog
+    from state import OrderState
+    from summary import render_summary
 
-from .order_book import OrderBook
-from .pricing import MenuCatalog
-from .state import OrderState
-from .summary import render_summary
 
-
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 
 
 class OrderCore:
@@ -29,22 +43,29 @@ class OrderCore:
         if event.id in state.seen:
             return state, []
         state.seen.add(event.id)
+        event = replace(event, user=to_traditional(event.user),
+                        text=to_traditional(event.text) if event.text is not None else None)
         if event.type == "sticker":
             return state, []
         if state.closed:
             return state, [self._reply(event, "已結單，這則訊息不會更動訂單。", "other")]
-        # This deployment has no ASR/OCR adapter yet; media events are skipped.
-        if event.type in ("audio", "image"):
-            return state, []
-        if event.type != "text" or not isinstance(event.text, str):
+        if event.type == "text" and isinstance(event.text, str):
+            text = event.text
+        elif event.type in ("audio", "image") and event.file:
+            try:
+                text = media_to_text(event.file, event.type)
+            except NLUError:
+                return state, [self._reply(event, "我沒能辨識這則語音或照片，請改用文字輸入。", "clarify")]
+        else:
             return state, []
 
         try:
             parser = state.nlu or nlu_from_env(self.menu)
             state.nlu = parser
-            parsed = parser.parse(event.text, speaker=event.user,
+            parsed = parser.parse(text, speaker=event.user,
                                   orders=self._contexts(state), candidates=self.catalog.candidates)
-        except NLUError:
+        except NLUError as exc:
+            logging.warning("NLU rejected event %s: %s", event.id, exc)
             return state, [self._reply(event, "我沒能確認你的意思，請重述要點的飲料或要修改的內容。", "clarify")]
         return state, self._process_operations(event, parsed.operations, state)
 

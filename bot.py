@@ -1,8 +1,11 @@
 """Contract entry points for score.py and the LINE adapter."""
 
-from contract import Event
-from core import OrderCore
-from core.engine import parse_simple_order
+try:  # Support both `python bot.py` from this directory and `import line.bot`.
+    from .contract import Event
+    from .engine import OrderCore, parse_simple_order
+except ImportError:
+    from contract import Event
+    from engine import OrderCore, parse_simple_order
 
 
 _core = OrderCore()

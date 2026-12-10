@@ -2,10 +2,17 @@
 
 import json
 import os
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .nlu import NLUError, TextNLU
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+except ImportError:
+    pass
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -22,13 +29,19 @@ def nlu_from_env(menu: dict) -> TextNLU:
         key = os.getenv("NLU_LOCAL_API_KEY")
         if not model:
             raise NLUError("請設定 NLU_LOCAL_MODEL")
+    elif backend == "transformers":
+        from .local_transformers import complete
+        endpoint = "in-process"
+        model = os.getenv("NLU_LOCAL_MODEL", "Qwen/Qwen2.5-3B-Instruct")
+        key = None
     else:
-        raise NLUError("NLU_BACKEND 必須為 gemini 或 local")
+        raise NLUError("NLU_BACKEND 必須為 gemini、local 或 transformers")
 
-    def complete(instructions, payload):
-        if backend == "gemini" and not key:
-            raise NLUError("請設定 GEMINI_API_KEY")
-        return _request(endpoint, model, key, instructions, payload, gemini=backend == "gemini")
+    if backend != "transformers":
+        def complete(instructions, payload):
+            if backend == "gemini" and not key:
+                raise NLUError("請設定 GEMINI_API_KEY")
+            return _request(endpoint, model, key, instructions, payload, gemini=backend == "gemini")
 
     return TextNLU(
         f"{backend}:v1:{endpoint}:{model}", complete,

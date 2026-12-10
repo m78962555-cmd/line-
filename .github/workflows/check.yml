@@ -1,0 +1,29 @@
+name: check
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, dev]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-ci.txt
+      - name: Contract check (replay only)
+        run: python -X utf8 check_contract.py --phase 2 --bot bot.py --cache replay
+      - name: Unit and contract tests
+        run: python -m pytest -q tests
+      - name: Score the development set when a reviewed cache exists
+        shell: bash
+        run: |
+          if [ -f llm_cache.jsonl ]; then
+            python -X utf8 score.py --phase 2 --bot bot.py --cache replay \
+              --report report.json --html report.html
+          else
+            echo "No reviewed llm_cache.jsonl yet; skipped the model-dependent score run."
+          fi

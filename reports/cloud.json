@@ -1,0 +1,2115 @@
+{
+ "contract": "1.0",
+ "phase": 2,
+ "mode": "direct",
+ "cache": "replay",
+ "totals": {
+  "counts": {
+   "正確": 66,
+   "錯": 6,
+   "編造": 7,
+   "漏掉": 166
+  },
+  "cells": 245,
+  "cell_accuracy": 0.2693877551020408,
+  "cell_score": 0.24081632653061225,
+  "recall": 0.25,
+  "precision": 0.4,
+  "f1": 0.3076923076923077,
+  "stable": 1.0,
+  "simplified": 0,
+  "score": 26.1
+ },
+ "vram_gb": null,
+ "usage": {
+  "models": {
+   "gemini:gemini-3.5-flash-lite": {
+    "requests": 20,
+    "input_tokens": 41826,
+    "output_tokens": 684,
+    "audio_seconds": 0.0,
+    "elapsed_seconds": 4.9199999921256676e-05
+   }
+  },
+  "rates_usd_per_million_tokens": {
+   "input": 0.3,
+   "output": 2.5
+  },
+  "gemini_rate_basis": "standard paid tier list price, checked 2026-12-10",
+  "gemini_pricing_url": "https://ai.google.dev/gemini-api/docs/pricing",
+  "gpu_hourly_usd": null
+ },
+ "logs": [
+  {
+   "name": "chat01",
+   "counts": {
+    "正確": 43,
+    "錯": 6,
+    "編造": 7,
+    "漏掉": 28
+   },
+   "red": [
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE04",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "price",
+     "bot": "",
+     "gold": "40",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Joy",
+     "item": "黃金烏龍",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "qty",
+     "bot": "2",
+     "gold": "1",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "price",
+     "bot": "130",
+     "gold": "65",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "item_id",
+     "bot": "TE10",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "size",
+     "bot": "M",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "sugar",
+     "bot": "無糖",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "ice",
+     "bot": "去冰",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "qty",
+     "bot": "1",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "price",
+     "bot": "55",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Grace",
+     "item": "養樂多綠",
+     "field": "status",
+     "bot": "ok",
+     "gold": "",
+     "verdict": "編造",
+     "row": "多出的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "IC01",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "正常冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Mia",
+     "item": "冰淇淋紅茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE03",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "微糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "price",
+     "bot": "",
+     "gold": "45",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "四季春青茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "四季春青茶",
+     "field": "size",
+     "bot": "M",
+     "gold": "L",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Ken",
+     "item": "四季春青茶",
+     "field": "sugar",
+     "bot": "無糖",
+     "gold": "微糖",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Ken",
+     "item": "四季春青茶",
+     "field": "ice",
+     "bot": "去冰",
+     "gold": "少冰",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Ken",
+     "item": "四季春青茶",
+     "field": "price",
+     "bot": "40",
+     "gold": "45",
+     "verdict": "錯",
+     "row": "列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH02",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "2",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "price",
+     "bot": "",
+     "gold": "110",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Kevin",
+     "item": "珍珠奶茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    }
+   ],
+   "clarify": {
+    "should": 2,
+    "hit": 2,
+    "asked": 3,
+    "asked_ok": 2,
+    "missed": [],
+    "extra": [
+     "e15"
+    ]
+   },
+   "simplified": 0,
+   "events": 29,
+   "done": 21,
+   "stable": 21,
+   "errors": [],
+   "skipped": [
+    "e05",
+    "e18",
+    "e19",
+    "e22",
+    "e23",
+    "e24",
+    "e25",
+    "e26"
+   ],
+   "latency_mean": 0.0006519285715988925,
+   "latency_max": 0.0012759999990521464,
+   "summary": true,
+   "summary_total": true,
+   "problems": [],
+   "table": [
+    {
+     "person": "Amy",
+     "item_id": "TE03",
+     "size": "M",
+     "sugar": "無糖",
+     "ice": "去冰",
+     "qty": "1",
+     "price": "40",
+     "status": "ok"
+    },
+    {
+     "person": "小陳",
+     "item_id": "TE03",
+     "size": "M",
+     "sugar": "微糖",
+     "ice": "去冰",
+     "qty": "1",
+     "price": "40",
+     "status": "ok"
+    },
+    {
+     "person": "Ben",
+     "item_id": "CH02",
+     "size": "L",
+     "sugar": "半糖",
+     "ice": "少冰",
+     "qty": "1",
+     "price": "65",
+     "status": "ok"
+    },
+    {
+     "person": "Grace",
+     "item_id": "TE10",
+     "size": "L",
+     "sugar": "微糖",
+     "ice": "微冰",
+     "qty": "2",
+     "price": "130",
+     "status": "ok"
+    },
+    {
+     "person": "Grace",
+     "item_id": "TE10",
+     "size": "M",
+     "sugar": "無糖",
+     "ice": "去冰",
+     "qty": "1",
+     "price": "55",
+     "status": "ok"
+    },
+    {
+     "person": "小美",
+     "item_id": "LA01",
+     "size": "L",
+     "sugar": "少糖",
+     "ice": "少冰",
+     "qty": "1",
+     "price": "80",
+     "status": "ok"
+    },
+    {
+     "person": "Ken",
+     "item_id": "TE03",
+     "size": "M",
+     "sugar": "無糖",
+     "ice": "去冰",
+     "qty": "1",
+     "price": "40",
+     "status": "ok"
+    },
+    {
+     "person": "阿德",
+     "item_id": "TE09",
+     "size": "L",
+     "sugar": "全糖",
+     "ice": "正常冰",
+     "qty": "1",
+     "price": "65",
+     "status": "ok"
+    }
+   ],
+   "replies": [
+    {
+     "event": "e02",
+     "to_event": "e02",
+     "user": "Amy",
+     "text": "收到，Amy：四季春青茶 M杯、微糖去冰，1杯共 40 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e03",
+     "to_event": "e03",
+     "user": "小陳",
+     "text": "收到，小陳：四季春青茶 M杯、微糖去冰，1杯共 40 元。",
+     "kind": "confirm",
+     "latency": 0.0
+    },
+    {
+     "event": "e06",
+     "to_event": "e06",
+     "user": "Ben",
+     "text": "已記下 Ben 的珍珠奶茶，還需要補充「大小、甜度、冰量」。",
+     "kind": "clarify",
+     "latency": 0.001
+    },
+    {
+     "event": "e07",
+     "to_event": "e07",
+     "user": "Ben",
+     "text": "收到，Ben：珍珠奶茶 L杯、半糖少冰，1杯共 65 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e08",
+     "to_event": "e08",
+     "user": "Grace",
+     "text": "收到，Grace：養樂多綠 L杯、微糖微冰，2杯共 130 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e08",
+     "to_event": "e08",
+     "user": "Grace",
+     "text": "收到，Grace：養樂多綠 M杯、無糖去冰，1杯共 55 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e10",
+     "to_event": "e10",
+     "user": "阿德",
+     "text": "收到，小美：紅茶拿鐵 L杯、少糖少冰，1杯共 80 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e12",
+     "to_event": "e12",
+     "user": "Mia",
+     "text": "菜單裡找不到這個品項，請確認品名或改點其他飲料。",
+     "kind": "clarify",
+     "latency": 0.001
+    },
+    {
+     "event": "e14",
+     "to_event": "e14",
+     "user": "Amy",
+     "text": "收到，Amy：四季春青茶 M杯、無糖去冰，1杯共 40 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e15",
+     "to_event": "e15",
+     "user": "Leo",
+     "text": "菜單裡找不到這個品項，請確認品名或改點其他飲料。",
+     "kind": "clarify",
+     "latency": 0.001
+    },
+    {
+     "event": "e16",
+     "to_event": "e16",
+     "user": "Ken",
+     "text": "收到，Ken：四季春青茶 M杯、無糖去冰，1杯共 40 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e20",
+     "to_event": "e20",
+     "user": "阿德",
+     "text": "收到，阿德：8冰綠 L杯、全糖正常冰，1杯共 65 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e27",
+     "to_event": "e27",
+     "user": "Amy",
+     "text": "訂單已結單：\nAmy：四季春青茶 M杯 無糖去冰 ×1，40元\n小陳：四季春青茶 M杯 微糖去冰 ×1，40元\nBen：珍珠奶茶 L杯 半糖少冰 ×1，65元\nGrace：養樂多綠 L杯 微糖微冰 ×2，130元\nGrace：養樂多綠 M杯 無糖去冰 ×1，55元\n小美：紅茶拿鐵 L杯 少糖少冰 ×1，80元\nKen：四季春青茶 M杯 無糖去冰 ×1，40元\n阿德：8冰綠 L杯 全糖正常冰 ×1，65元\n總杯數 9 杯；總金額 515 元\n每人應付：\nAmy 40 元\n小陳 40 元\nBen 65 元\nGrace 185 元\n小美 80 元\nKen 40 元\n阿德 65 元",
+     "kind": "summary",
+     "latency": 0.0
+    },
+    {
+     "event": "e28",
+     "to_event": "e28",
+     "user": "阿德",
+     "text": "已結單，這則訊息不會更動訂單。",
+     "kind": "other",
+     "latency": 0.0
+    }
+   ]
+  },
+  {
+   "name": "chat02",
+   "counts": {
+    "正確": 23,
+    "錯": 0,
+    "編造": 0,
+    "漏掉": 61
+   },
+   "red": [
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "item_id",
+     "bot": "",
+     "gold": "LA01",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "price",
+     "bot": "",
+     "gold": "80",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Jason",
+     "item": "紅茶拿鐵",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "item_id",
+     "bot": "",
+     "gold": "LA01",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "sugar",
+     "bot": "",
+     "gold": "無糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "price",
+     "bot": "",
+     "gold": "80",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "佩佩",
+     "item": "紅茶拿鐵",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "item_id",
+     "bot": "",
+     "gold": "LA01",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Tom",
+     "item": "紅茶拿鐵",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH02",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "微糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Lily",
+     "item": "珍珠奶茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "阿明",
+     "item": "冰淇淋青茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "IC03",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "阿明",
+     "item": "冰淇淋青茶",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "阿明",
+     "item": "冰淇淋青茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "阿明",
+     "item": "冰淇淋青茶",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "阿明",
+     "item": "冰淇淋青茶",
+     "field": "status",
+     "bot": "",
+     "gold": "待確認",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "item_id",
+     "bot": "",
+     "gold": "FR04",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "sugar",
+     "bot": "",
+     "gold": "少糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "price",
+     "bot": "",
+     "gold": "85",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Amy",
+     "item": "檸檬養樂多",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "item_id",
+     "bot": "",
+     "gold": "MK07",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "奶綠",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH08",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "小陳",
+     "item": "布丁奶茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE08",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "sugar",
+     "bot": "",
+     "gold": "微糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "ice",
+     "bot": "",
+     "gold": "微冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ken",
+     "item": "桔子綠",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    }
+   ],
+   "clarify": {
+    "should": 2,
+    "hit": 0,
+    "asked": 1,
+    "asked_ok": 0,
+    "missed": [
+     "e06",
+     "e18"
+    ],
+    "extra": [
+     "e04"
+    ]
+   },
+   "simplified": 0,
+   "events": 25,
+   "done": 6,
+   "stable": 6,
+   "errors": [],
+   "skipped": [
+    "e01",
+    "e02",
+    "e03",
+    "e05",
+    "e06",
+    "e08",
+    "e09",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e22"
+   ],
+   "latency_mean": 0.00038513333311129827,
+   "latency_max": 0.0009597999996913131,
+   "summary": true,
+   "summary_total": true,
+   "problems": [],
+   "table": [
+    {
+     "person": "小林",
+     "item_id": "TE15",
+     "size": "L",
+     "sugar": "少糖",
+     "ice": "少冰",
+     "qty": "1",
+     "price": "65",
+     "status": "ok"
+    },
+    {
+     "person": "阿芳",
+     "item_id": "MK08",
+     "size": "M",
+     "sugar": "無糖",
+     "ice": "去冰",
+     "qty": "1",
+     "price": "55",
+     "status": "ok"
+    },
+    {
+     "person": "大雄",
+     "item_id": "TE04",
+     "size": "L",
+     "sugar": "微糖",
+     "ice": "微冰",
+     "qty": "1",
+     "price": "45",
+     "status": "ok"
+    }
+   ],
+   "replies": [
+    {
+     "event": "e04",
+     "to_event": "e04",
+     "user": "Tom",
+     "text": "目前沒有可跟單的訂單。",
+     "kind": "clarify",
+     "latency": 0.0
+    },
+    {
+     "event": "e07",
+     "to_event": "e07",
+     "user": "Ken",
+     "text": "收到，小林：柚子綠 L杯、少糖少冰，1杯共 65 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e07",
+     "to_event": "e07",
+     "user": "Ken",
+     "text": "收到，阿芳：四季奶青 M杯、無糖去冰，1杯共 55 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e07",
+     "to_event": "e07",
+     "user": "Ken",
+     "text": "收到，大雄：黃金烏龍 L杯、微糖微冰，1杯共 45 元。",
+     "kind": "confirm",
+     "latency": 0.001
+    },
+    {
+     "event": "e23",
+     "to_event": "e23",
+     "user": "Wendy",
+     "text": "訂單已結單：\n小林：柚子綠 L杯 少糖少冰 ×1，65元\n阿芳：四季奶青 M杯 無糖去冰 ×1，55元\n大雄：黃金烏龍 L杯 微糖微冰 ×1，45元\n總杯數 3 杯；總金額 165 元\n每人應付：\n小林 65 元\n阿芳 55 元\n大雄 45 元",
+     "kind": "summary",
+     "latency": 0.0
+    },
+    {
+     "event": "e24",
+     "to_event": "e24",
+     "user": "Tom",
+     "text": "已結單，這則訊息不會更動訂單。",
+     "kind": "other",
+     "latency": 0.0
+    }
+   ]
+  },
+  {
+   "name": "chat03",
+   "counts": {
+    "正確": 0,
+    "錯": 0,
+    "編造": 0,
+    "漏掉": 77
+   },
+   "red": [
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "item_id",
+     "bot": "",
+     "gold": "IC07",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "sugar",
+     "bot": "",
+     "gold": "少糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "ice",
+     "bot": "",
+     "gold": "正常冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ivy",
+     "item": "芒果青",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH02",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "無糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "2",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "price",
+     "bot": "",
+     "gold": "130",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Owen",
+     "item": "珍珠奶茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH03",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "sugar",
+     "bot": "",
+     "gold": "微糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "ice",
+     "bot": "",
+     "gold": "微冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sara",
+     "item": "波霸奶茶",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE04",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "price",
+     "bot": "",
+     "gold": "45",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "黃金烏龍",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "item_id",
+     "bot": "",
+     "gold": "FR01",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "sugar",
+     "bot": "",
+     "gold": "少糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "price",
+     "bot": "",
+     "gold": "60",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Hank",
+     "item": "檸檬汁",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "item_id",
+     "bot": "",
+     "gold": "CH04",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "sugar",
+     "bot": "",
+     "gold": "全糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "ice",
+     "bot": "",
+     "gold": "正常冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Ruby",
+     "item": "布丁紅",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE14",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Leo",
+     "item": "柚子紅",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE05",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Nina",
+     "item": "檸檬綠",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE05",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "sugar",
+     "bot": "",
+     "gold": "半糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "ice",
+     "bot": "",
+     "gold": "少冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Iris",
+     "item": "檸檬綠",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "item_id",
+     "bot": "",
+     "gold": "TE05",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "size",
+     "bot": "",
+     "gold": "M",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "sugar",
+     "bot": "",
+     "gold": "無糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "ice",
+     "bot": "",
+     "gold": "去冰",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "price",
+     "bot": "",
+     "gold": "55",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Paul",
+     "item": "檸檬綠",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "item_id",
+     "bot": "",
+     "gold": "MK08",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "size",
+     "bot": "",
+     "gold": "L",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "sugar",
+     "bot": "",
+     "gold": "無糖",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "ice",
+     "bot": "",
+     "gold": "熱",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "qty",
+     "bot": "",
+     "gold": "1",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "price",
+     "bot": "",
+     "gold": "65",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    },
+    {
+     "person": "Sam",
+     "item": "四季奶青",
+     "field": "status",
+     "bot": "",
+     "gold": "ok",
+     "verdict": "漏掉",
+     "row": "少掉的列"
+    }
+   ],
+   "clarify": {
+    "should": 4,
+    "hit": 0,
+    "asked": 1,
+    "asked_ok": 0,
+    "missed": [
+     "e04",
+     "e05",
+     "e07",
+     "e14"
+    ],
+    "extra": [
+     "e10"
+    ]
+   },
+   "simplified": 0,
+   "events": 25,
+   "done": 4,
+   "stable": 4,
+   "errors": [],
+   "skipped": [
+    "e01",
+    "e02",
+    "e03",
+    "e04",
+    "e05",
+    "e06",
+    "e07",
+    "e08",
+    "e09",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e23"
+   ],
+   "latency_mean": 0.00031660000058764126,
+   "latency_max": 0.0003741000000445638,
+   "summary": true,
+   "summary_total": false,
+   "problems": [],
+   "table": [],
+   "replies": [
+    {
+     "event": "e10",
+     "to_event": "e10",
+     "user": "Pat",
+     "text": "目前沒有可跟單的訂單。",
+     "kind": "clarify",
+     "latency": 0.0
+    },
+    {
+     "event": "e24",
+     "to_event": "e24",
+     "user": "Ivy",
+     "text": "訂單已結單，目前沒有有效訂單。",
+     "kind": "summary",
+     "latency": 0.0
+    },
+    {
+     "event": "e25",
+     "to_event": "e25",
+     "user": "Sara",
+     "text": "已結單，這則訊息不會更動訂單。",
+     "kind": "other",
+     "latency": 0.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,13 @@
 """Apply parsed operations and expose the final contract order table."""
 
-from contract import OrderLine
-from adapters.nlu import Operation
-
-from .state import Order, OrderState
+try:
+    from .contract import OrderLine
+    from .adapters.nlu import Operation
+    from .state import Order, OrderState
+except ImportError:
+    from contract import OrderLine
+    from adapters.nlu import Operation
+    from state import Order, OrderState
 
 
 class OrderBook:

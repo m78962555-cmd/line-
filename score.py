@@ -749,6 +749,12 @@ def finish_smoke(results):
 
 
 def phase2(args):
+    usage_module = None
+    try:
+        from adapters import usage as usage_module
+        usage_module.reset()
+    except ImportError:
+        pass
     menu = json.loads(pathlib.Path(args.menu).read_text(encoding="utf-8"))
     names = {i["id"]: i["name"] for i in menu["items"]}
     if args.cache != "off":
@@ -825,8 +831,9 @@ def phase2(args):
     pathlib.Path(args.html).write_text(page, encoding="utf-8")
     if view:
         view.page = render_html(done_logs, totals, live=False)
+    usage = usage_module.snapshot() if usage_module else {"models": {}}
     report = {"contract": CONTRACT_VERSION, "phase": 2, "mode": args.mode, "cache": args.cache,
-              "totals": totals, "vram_gb": vram,
+              "totals": totals, "vram_gb": vram, "usage": usage,
               "logs": [{"name": L["name"], **{k: v for k, v in L["result"].items() if k != "rows"},
                         "table": L["table"],
                         "replies": [{"event": t["event"]["id"], **r, "latency": round(t["latency"], 3)}
