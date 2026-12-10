@@ -25,6 +25,7 @@ import threading
 import traceback
 import urllib.parse
 import urllib.request
+import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "tools")]      # bot.py 在這一層；contract/ 在 tools/ 裡
@@ -123,14 +124,22 @@ def line_name(source):
 
 
 def line_content(message_id, suffix):
-    """下載語音或照片，回傳檔案路徑（Event.file）。"""
+    """下載語音或照片，回傳檔案路徑（Event.file）。語音可能還在準備中：等一下再拿。"""
     url = f"{DATA}/v2/bot/message/{urllib.parse.quote(message_id, safe='')}/content"
-    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}"})
-    try:
-        with urllib.request.urlopen(request, timeout=8) as response:
-            content = response.read()
-    except Exception as exc:
-        raise RuntimeError("LINE 媒體下載失敗") from exc
+    status, content = None, b""
+    for attempt in range(6):
+        request = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}"})
+        try:
+            with urllib.request.urlopen(request, timeout=8) as response:
+                status, content = response.status, response.read()
+        except Exception as exc:
+            raise RuntimeError("LINE 媒體下載失敗") from exc
+        if status == 200 and content:
+            break
+        time.sleep(1)                       # 202 或空檔案：LINE 還在準備，等 1 秒再試
+    else:
+        raise RuntimeError(f"LINE 媒體還沒準備好（HTTP {status}，{len(content)} bytes）")
+    print(f"    下載{suffix} {len(content)} bytes（第 {attempt + 1} 次）")
     suffix = suffix if suffix in (".m4a", ".jpg") else ".bin"
     path = MEDIA / f"{hashlib.sha256(message_id.encode()).hexdigest()}{suffix}"
     path.write_bytes(content)
